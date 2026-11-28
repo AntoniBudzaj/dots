@@ -19,5 +19,6 @@ require("conform").setup({
 		python = { "isort", "black", "prettier" },
 		rust = { "rustfmt" },
 		toml = { "taplo" },
+		kotlin = { "ktlint" },
 	},
 })

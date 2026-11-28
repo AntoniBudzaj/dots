@@ -37,7 +37,7 @@ Neovim 0.12+, bez lazy.nvim: pluginy instaluje wbudowany `vim.pack`, LSP konfigu
 
 1. `lua/plugins/mason.lua` – serwer do `ensure_installed`.
 2. `lua/lsp/<serwer>.lua` z ustawieniami + `require` w `lua/config/lsp.lua` (tylko jeśli domyślne nie wystarczą).
-3. `lua/plugins/conform.lua` – formatter w `formatters_by_ft`.
+3. `lua/plugins/conform.lua` – formatter w `formatters_by_ft`. Jeśli formatter ma pochodzić z Masona, dopisz go do listy narzędzi na dole `lua/plugins/mason.lua` (instalowane przez `mason-registry`, bo `ensure_installed` obsługuje tylko serwery LSP).
 4. `lua/plugins/treesitter.lua` – parser w `langs` (ta lista ustawia też filetype'y, dla których startuje podświetlanie i indent).
 
 ## Pozostałe
