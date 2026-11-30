@@ -42,7 +42,6 @@ alias cdlin="cd /home/$USER"
 alias cdg="cd /mnt/g/My Drive"
 alias open="explorer.exe ."
 alias nvims="nvim -S ~/.nvim-session.vim"
-alias dotp="(cd ~/.config && git pull)"
 alias gp="git pull"
 alias gP="git push"
 alias sshserwerl="ssh admin@DESKTOP-UC7F5HA"
@@ -52,6 +51,8 @@ alias studia="/home/$USER/Desktop/Gdrive/Studia"
 alias lg='lazygit'
 alias dockerrmc="docker container rm $(docker ps -a -q)"
 alias tmuxs="tmux attach \; choose-tree -Zs"
+alias dotpull="(cd ~/.config && git pull)"
+alias dotstatus="(cd ~/.config && git status)"
 
 dotcommit() {
   [ -z "$*" ] && { echo "usage: dotcommit <message>" >&2; return 1; }
