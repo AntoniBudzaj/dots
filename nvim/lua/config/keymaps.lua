@@ -93,7 +93,8 @@ vim.keymap.set("n", "<M-CR>", vim.lsp.buf.code_action, { desc = "Code Actions" }
 vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, { desc = "Code Rename" })
 vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = "Hover (alt)" })
 vim.keymap.set("n", "<F12>", vim.lsp.buf.definition, { desc = "Goto Definition" })
-vim.keymap.set("n", "<leder>gr", vim.lsp.buf.references, { desc = " Goto Refrences" })
+vim.keymap.set("n", "<leader>gd", vim.lsp.buf.definition, { desc = "Goto Definition" })
+vim.keymap.set("n", "<leader>gr", vim.lsp.buf.references, { desc = "Goto References" })
 vim.keymap.set("n", "<leader>f", function()
 	require("conform").format({ async = true, lsp_format = "fallback" })
 end, { desc = "Format buffer" })
@@ -139,6 +140,19 @@ vim.keymap.set("v", "<", "<gv")
 vim.keymap.set("v", ">", ">gv")
 -- Better paste (doesn't replace clipboard with deleted text)
 vim.keymap.set("v", "p", '"_dP', opts)
+-- Search & replace selected text in current buffer (prefilled, cursor on replacement)
+vim.keymap.set("x", "<leader>rw", function()
+	local lines = vim.fn.getregion(vim.fn.getpos("v"), vim.fn.getpos("."), { type = vim.fn.mode() })
+	local pattern = table.concat(vim.tbl_map(function(l)
+		return vim.fn.escape(l, [[\/]])
+	end, lines), [[\n]])
+	local replacement = table.concat(vim.tbl_map(function(l)
+		return vim.fn.escape(l, [[\/&~]])
+	end, lines), [[\r]])
+	local esc = vim.api.nvim_replace_termcodes("<Esc>", true, false, true)
+	local left = vim.api.nvim_replace_termcodes("<Left><Left><Left>", true, false, true)
+	vim.api.nvim_feedkeys(esc .. ":%s/\\V" .. pattern .. "/" .. replacement .. "/gI" .. left, "in", false)
+end, { desc = "replace selected text in buffer" })
 -- ============================================================
 --                         BUFFER
 -- ============================================================
@@ -156,10 +170,10 @@ vim.keymap.set("n", "<", "<Plug>(cokeline-switch-prev)", { desc = "Move tab to t
 -- ============================================================
 --                         GIT
 -- ============================================================
-vim.keymap.set("n", "<leader>lg", function()
+vim.keymap.set("n", "<leader>Gg", function()
 	snacks.lazygit()
 end, { desc = "open lazygit" })
-vim.keymap.set("n", "<leader>gd", snacks.picker.git_diff)
+vim.keymap.set("n", "<leader>Gd", snacks.picker.git_diff, { desc = "git diff picker" })
 
 -- ============================================================
 --                          MD
