@@ -1,29 +1,4 @@
-local vue_language_server_path = vim.fn.stdpath("data")
-  .. "/mason/packages/vue-language-server/node_modules/@vue/language-server"
-
-local tsserver_filetypes = { 'typescript', 'javascript', 'javascriptreact', 'typescriptreact', 'vue' }
-local vue_plugin = {
-  name = '@vue/typescript-plugin',
-  location = vue_language_server_path,
-  languages = { 'vue' },
-  configNamespace = 'typescript',
-}
-local vtsls_config = {
-  settings = {
-    vtsls = {
-      tsserver = {
-        globalPlugins = {
-          vue_plugin,
-        },
-      },
-    },
-  },
-  filetypes = tsserver_filetypes,
-}
-
--- If you are on most recent `nvim-lspconfig`
-local vue_ls_config = {}
-
--- nvim 0.11 or above
-vim.lsp.config('vtsls', vtsls_config)
-vim.lsp.config('vue_ls', vue_ls_config)
+-- vtsls (z @vue/typescript-plugin) jest skonfigurowany w lsp/vtsls.lua.
+-- Nie ustawiaj tu globalPlugins/filetypes dla vtsls: vim.lsp.config nadpisuje
+-- listy zamiast je łączyć, więc zgubiłby się plugin svelte.
+vim.lsp.config("vue_ls", {})

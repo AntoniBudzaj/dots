@@ -9,7 +9,6 @@ vim.lsp.config("vtsls", {
 		"typescript",
 		"typescriptreact",
 		"vue",
-		"html",
 		"svelte",
 	},
 	root_dir = function(bufnr, on_dir)
@@ -42,6 +41,13 @@ vim.lsp.config("vtsls", {
 		vtsls = {
 			tsserver = {
 				globalPlugins = {
+					{
+						name = "@vue/typescript-plugin",
+						location = vim.fn.stdpath("data")
+							.. "/mason/packages/vue-language-server/node_modules/@vue/language-server",
+						languages = { "vue" },
+						configNamespace = "typescript",
+					},
 					{
 						name = "typescript-svelte-plugin",
 						location = vim.fn.stdpath("data")
